@@ -1,38 +1,44 @@
 /* Configuración de tema Tailwind CSS v3 en navegador */
 :root {
-  --color-charcoal-950: #0a0a0a;
+  --color-charcoal-950: #000000fd;
   --color-charcoal-900: #151515;
-  --color-charcoal-800: #1c1c1c;
-  --color-charcoal-700: #2b2620;
-  --color-cream-50: #f4efe6;
-  --color-ember-500: #d99b26;
-  --color-ember-600: #e5a93c;
-  --color-ember-700: #b84a27;
+  --color-charcoal-800: #1C1C1C;
+  --color-charcoal-700: #2B2620;
+  --color-cream-50: #F4EFE6;
+  --color-ember-500: #D99B26;
+  --color-ember-600: #E5A93C;
+  --color-ember-700: #B84A27;
 }
 
 .font-sans {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  letter-spacing: 0.012em;
+  font-family: 'Inter', sans-serif;
 }
 
 .font-display {
-  font-family: 'Bebas Neue', 'Anton', sans-serif;
-  letter-spacing: 0.05em;
+  font-family: 'Fraunces', serif;
+}
+
+.font-bebas {
+  font-family: 'Bebas Neue', sans-serif;
+}
+
+.font-anton {
+  font-family: 'Anton', sans-serif;
 }
 
 .bg-charcoal-950 { background-color: var(--color-charcoal-950); }
 .bg-charcoal-900 { background-color: var(--color-charcoal-900); }
 .bg-charcoal-800 { background-color: var(--color-charcoal-800); }
 .bg-charcoal-700 { background-color: var(--color-charcoal-700); }
-.bg-charcoal-950\/85 { background-color: rgba(10, 10, 10, 0.85); }
-.bg-charcoal-950\/95 { background-color: rgba(10, 10, 10, 0.96); }
-.bg-charcoal-800\/70 { background-color: rgba(28, 28, 28, 0.75); }
-.bg-charcoal-800\/95 { background-color: rgba(28, 28, 28, 0.96); }
-.bg-charcoal-700\/70 { background-color: rgba(43, 38, 32, 0.75); }
-.bg-charcoal-700\/80 { background-color: rgba(43, 38, 32, 0.85); }
+.bg-charcoal-950\/85 { background-color: rgba(0, 0, 0, 0.644); }
+.bg-charcoal-950\/95 { background-color: rgba(13, 13, 13, 0.95); }
+.bg-charcoal-800\/70 { background-color: rgba(28, 28, 28, 0.70); }
+.bg-charcoal-800\/95 { background-color: rgba(28, 28, 28, 0.95); }
+.bg-charcoal-700\/70 { background-color: rgba(43, 38, 32, 0.70); }
+.bg-charcoal-700\/80 { background-color: rgba(43, 38, 32, 0.80); }
 
 .text-charcoal-950 { color: var(--color-charcoal-950); }
-.text-charcoal-950\/85 { color: rgba(10, 10, 10, 0.88); }
+.text-charcoal-950\/85 { color: rgba(13, 13, 13, 0.85); }
 .text-cream-50 { color: var(--color-cream-50); }
 .text-ember-500 { color: var(--color-ember-500); }
 .text-ember-600 { color: var(--color-ember-600); }
@@ -49,22 +55,22 @@
 .bg-ember-500 { background-color: var(--color-ember-500); }
 .bg-ember-600 { background-color: var(--color-ember-600); }
 .bg-ember-700 { background-color: var(--color-ember-700); }
-.bg-ember-500\/10 { background-color: rgba(217, 155, 38, 0.12); }
-.bg-ember-500\/15 { background-color: rgba(217, 155, 38, 0.16); }
+.bg-ember-500\/10 { background-color: rgba(217, 155, 38, 0.10); }
+.bg-ember-500\/15 { background-color: rgba(217, 155, 38, 0.15); }
 
 .from-ember-500 { --tw-gradient-from: var(--color-ember-500); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(217, 155, 38, 0)); }
 .to-ember-700 { --tw-gradient-to: var(--color-ember-700); }
-.from-charcoal-950 { --tw-gradient-from: var(--color-charcoal-950); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(10, 10, 10, 0)); }
-.via-charcoal-950\/80 { --tw-gradient-stops: var(--tw-gradient-from), rgba(10, 10, 10, 0.85), var(--tw-gradient-to, rgba(10, 10, 10, 0)); }
+.from-charcoal-950 { --tw-gradient-from: var(--color-charcoal-950); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(13, 13, 13, 0)); }
+.via-charcoal-950\/80 { --tw-gradient-stops: var(--tw-gradient-from), rgba(13, 13, 13, 0.80), var(--tw-gradient-to, rgba(13, 13, 13, 0)); }
 
 .focus\:bg-charcoal-950:focus { background-color: var(--color-charcoal-950); }
 .focus\:ring-ember-500:focus { --tw-ring-color: var(--color-ember-500); }
 .hover\:bg-charcoal-800:hover { background-color: var(--color-charcoal-800); }
 .hover\:bg-charcoal-700:hover { background-color: var(--color-charcoal-700); }
-.hover\:bg-charcoal-700\/70:hover { background-color: rgba(43, 38, 32, 0.75); }
-.hover\:bg-charcoal-700\/80:hover { background-color: rgba(43, 38, 32, 0.85); }
+.hover\:bg-charcoal-700\/70:hover { background-color: rgba(43, 38, 32, 0.70); }
+.hover\:bg-charcoal-700\/80:hover { background-color: rgba(43, 38, 32, 0.80); }
 .hover\:bg-ember-600:hover { background-color: var(--color-ember-600); }
-.hover\:bg-ember-500\/10:hover { background-color: rgba(217, 155, 38, 0.12); }
+.hover\:bg-ember-500\/10:hover { background-color: rgba(217, 155, 38, 0.10); }
 .hover\:text-cream-50:hover { color: var(--color-cream-50); }
 .hover\:text-ember-700:hover { color: var(--color-ember-700); }
 .hover\:border-ember-500\/70:hover { border-color: rgba(217, 155, 38, 0.70); }
@@ -82,7 +88,7 @@
 }
 
 .header-dot-pattern {
-  background-image: radial-gradient(#d99b26 1px, transparent 1px);
+  background-image: radial-gradient(#D99B26 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
@@ -90,7 +96,7 @@
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 @keyframes popIn {
-  0% { opacity: 0; transform: scale(0.97) translateY(6px); }
+  0% { opacity: 0; transform: scale(0.96) translateY(8px); }
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
@@ -98,30 +104,127 @@
   animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Evitar desenfoque o escalado subpixel en tarjetas y textos */
 .card-bg-blur {
   background-size: cover;
   background-position: center;
-  filter: brightness(0.65);
+  filter: blur(1px) brightness(0.6);
+  transform: scale(1.08);
 }
 
-/* Barra adhesiva nítida sin backdrop-filter que suavice fuentes en ciertos navegadores */
 nav.sticky {
-  background-color: #0a0a0a !important;
+  background-color: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* Mejor legibilidad en títulos y descripciones de tarjetas */
+/* Tamaño independiente en celular y en PC para los nombres de las hamburguesas */
 #products-grid h3 {
-  letter-spacing: 0.04em;
-  line-height: 1.3;
+  font-family: 'Bebas Neue', sans-serif !important;
+  font-size: 1.5rem !important; /* Celular: ajustable libremente sin afectar PC */
+  letter-spacing: 0.06em !important;
+  line-height: 1.12 !important;
+  font-weight: 400 !important;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-#products-grid p {
-  letter-spacing: 0.015em;
-  line-height: 1.55;
-  word-spacing: 0.04em;
-  -webkit-font-smoothing: antialiased;
+@media (min-width: 768px) {
+  #products-grid h3 {
+    font-size: 1.35rem !important; /* PC: ajustable libremente sin afectar celular */
+  }
+}
+
+
+/* Carrito flotante centrado y más grande en teléfono */
+@media (max-width: 767px) {
+  #floating-cart-btn {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    bottom: 1.15rem !important;
+    width: 4.5rem !important;
+    height: 4.5rem !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72), 0 0 0 3px rgba(217, 155, 38, 0.25) !important;
+  }
+
+  #floating-cart-btn:active {
+    transform: translateX(-50%) scale(0.95) !important;
+  }
+
+  #floating-cart-btn svg {
+    width: 2rem !important;
+    height: 2rem !important;
+  }
+
+  #floating-cart-badge {
+    min-width: 1.65rem !important;
+    height: 1.65rem !important;
+    font-size: 0.8rem !important;
+    top: -0.25rem !important;
+    right: -0.25rem !important;
+  }
+
+  #order-panel {
+    left: 0.75rem !important;
+    right: 0.75rem !important;
+    bottom: 6.25rem !important;
+    width: auto !important;
+    max-height: 76vh !important;
+  }
+}
+
+/* Giro 3D de la ventana del carrito estilo tarjeta de hamburguesa */
+.rdc-cart-flip-scene {
+  perspective: 1400px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rdc-cart-flip-inner {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#order-panel.is-flipped .rdc-cart-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.rdc-cart-face {
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.rdc-cart-front {
+  position: relative;
+  z-index: 2;
+}
+
+.rdc-cart-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  z-index: 1;
+  background-color: var(--color-charcoal-900);
+}
+
+#order-panel.is-flipped .rdc-cart-front {
+  pointer-events: none;
+}
+
+#order-panel:not(.is-flipped) .rdc-cart-back {
+  pointer-events: none;
 }

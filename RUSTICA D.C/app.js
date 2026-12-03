@@ -469,7 +469,7 @@ function ensureMenuSlideStyles() {
       position: relative;
       width: 100%;
       transform-style: preserve-3d;
-      transition: transform 0.92s cubic-bezier(0.22, 1, 0.36, 1), height 0.85s cubic-bezier(0.22, 1, 0.36, 1), min-height 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), height 0.75s cubic-bezier(0.22, 1, 0.36, 1), min-height 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .rdc-flip-scene.is-flipped .rdc-flip-inner {
       transform: rotateY(180deg);
@@ -480,107 +480,50 @@ function ensureMenuSlideStyles() {
       -webkit-backface-visibility: hidden;
     }
 
-    /* Escritorio (PC): giro 3D real sin desenfoque */
-    @media (min-width: 640px) {
-      .rdc-card-face {
-        transform: translateZ(0);
-      }
-      .rdc-card-front {
-        position: relative;
-        width: 100%;
-        min-height: 410px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .rdc-flip-scene.is-flipped:not(.is-closing) .rdc-card-front {
-        opacity: 0;
-        pointer-events: none;
-      }
-      .rdc-card-back {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        min-height: 620px;
-        height: auto;
-        transform: rotateY(180deg) translateZ(0);
-        background-color: #151515;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        overflow: hidden;
-        opacity: 0;
-        transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .rdc-flip-scene.is-flipped .rdc-card-back {
-        opacity: 1;
-      }
-      .rdc-flip-scene.is-closing .rdc-card-back {
-        opacity: 0;
-        transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      }
+    /* Giro 3D real en todos los tamaños (PC y teléfono) sin parpadeos negros */
+    .rdc-card-face {
+      transform: translateZ(0);
     }
-
-    /* Teléfono (< 640px): cero desenfoque 3D; oculta la cara frontal al abrir la trasera
-       y mantiene la tarjeta trasera nítida, sólida y sin borrosidad */
+    .rdc-card-front {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rdc-flip-scene.is-flipped:not(.is-closing) .rdc-card-front {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .rdc-card-back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: 580px;
+      height: auto;
+      transform: rotateY(180deg) translateZ(0);
+      background-color: #151515;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rdc-flip-scene.is-flipped .rdc-card-back {
+      opacity: 1;
+    }
+    .rdc-flip-scene.is-closing .rdc-card-back {
+      opacity: 0;
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
     @media (max-width: 639px) {
-      .rdc-flip-scene {
-        perspective: none;
-      }
-      .rdc-flip-inner {
-        transform-style: flat;
-        height: auto !important;
-        min-height: 0 !important;
-        transition: none;
-      }
-      .rdc-flip-scene.is-flipped .rdc-flip-inner {
-        transform: none;
-      }
-      .rdc-card-face {
-        backface-visibility: visible;
-        -webkit-backface-visibility: visible;
-        transform: none !important;
-        filter: none !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-      }
-      .rdc-card-front {
-        position: relative;
-        width: 100%;
-        min-height: 410px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-      .rdc-flip-scene.is-flipped:not(.is-closing) .rdc-card-front {
-        display: none;
-      }
       .rdc-card-back {
-        position: relative;
-        width: 100%;
-        height: auto;
-        background-color: #151515;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        overflow: hidden;
-        opacity: 1;
-        animation: rdcMobileCardIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        min-height: 520px;
       }
-      .rdc-flip-scene.is-closing .rdc-card-front {
-        display: flex;
-        opacity: 1;
-      }
-      .rdc-flip-scene.is-closing .rdc-card-back {
-        display: none;
-      }
-    }
-
-    @keyframes rdcMobileCardIn {
-      0% { opacity: 0; transform: translateY(8px); }
-      100% { opacity: 1; transform: translateY(0); }
     }
 
     .rdc-card-back-scroll::-webkit-scrollbar {
@@ -623,7 +566,7 @@ function ensureMenuSlideStyles() {
       display: none !important;
     }
 
-    /* Ventana compacta anclada al costado derecho, con altura adaptable (más corta al abrir) */
+    /* Ventana compacta anclada al costado derecho con giro 3D al cambiar de paso */
     #order-panel.rdc-cart-modal {
       position: fixed !important;
       top: 16px !important;
@@ -639,11 +582,11 @@ function ensureMenuSlideStyles() {
       padding: 0 !important;
       display: flex !important;
       flex-direction: column !important;
-      background-color: #161513 !important;
-      border: 1px solid #35312c !important;
-      border-radius: 24px !important;
-      box-shadow: -14px 12px 44px rgba(0, 0, 0, 0.78) !important;
-      overflow: hidden !important;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+      perspective: 1500px !important;
     }
     #order-panel.rdc-cart-modal.hidden {
       display: none !important;
@@ -655,6 +598,19 @@ function ensureMenuSlideStyles() {
       flex-direction: column !important;
       overflow-y: auto !important;
       background-color: #161513 !important;
+      border: 1px solid #35312c !important;
+      border-radius: 24px !important;
+      box-shadow: -14px 12px 44px rgba(0, 0, 0, 0.78) !important;
+      transform-style: preserve-3d !important;
+      backface-visibility: hidden !important;
+      -webkit-backface-visibility: hidden !important;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease !important;
+    }
+    #order-panel.rdc-cart-modal.is-step-flipping > .rdc-cart-sheet {
+      transform: rotateY(180deg) !important;
+    }
+    #order-panel.rdc-cart-modal.is-step-flipping .rdc-cart-step-content {
+      transform: rotateY(180deg);
     }
     @media (min-width: 640px) {
       #order-panel.rdc-cart-modal {
@@ -762,7 +718,7 @@ function selectCategory(categoryId) {
 }
 
 // =========================================================================
-// 5. TARJETA CON FLIP SUAVE Y ALARGAMIENTO INDIVIDUAL EN PC
+// 5. TARJETA CON FLIP SUAVE SIN PARPADEO Y ALARGAMIENTO INDIVIDUAL EN PC
 // =========================================================================
 function resetFlippedCardState() {
   if (flipCloseTimeout) {
@@ -786,17 +742,12 @@ function syncSceneHeight(scene) {
   const back = scene.querySelector('.rdc-card-back');
   if (!inner || !front) return;
 
-  if (window.innerWidth < 640) {
-    inner.style.minHeight = '';
-    inner.style.height = '';
-    return;
-  }
-
   const isFlipped = scene.classList.contains('is-flipped') && !scene.classList.contains('is-closing');
   const frontHeight = front.offsetHeight || 410;
+  const minBackHeight = window.innerWidth < 640 ? 520 : 580;
 
   if (isFlipped && back) {
-    const backHeight = Math.max(back.scrollHeight || 0, 620);
+    const backHeight = Math.max(back.scrollHeight || 0, minBackHeight);
     inner.style.minHeight = `${backHeight}px`;
     inner.style.height = `${backHeight}px`;
   } else {
@@ -840,21 +791,20 @@ function buildCardBackHTML(product) {
         : (isSelected ? 'Incluido' : '');
 
       return `
-        <button type="button" onclick="event.stopPropagation(); selectFlipRequiredOption('${product.id}', '${group.id}', ${idx})"
+        <button type="button" data-flip-group="${group.id}" data-flip-opt="${idx}"
+          onclick="event.stopPropagation(); selectFlipRequiredOption('${product.id}', '${group.id}', ${idx})"
           class="w-full flex items-center justify-between px-3 py-2 rounded-xl border text-left transition duration-200 cursor-pointer ${
             isSelected
               ? 'border-ember-500 bg-ember-500/15 text-cream-50 font-semibold'
               : 'border-charcoal-700 bg-charcoal-800 hover:bg-charcoal-700/70 text-[#B5ADA0]'
           }">
           <div class="flex items-center gap-2 min-w-0 pr-2">
-            <span class="w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 transition duration-200 ${
+            <span data-radio-circle class="w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 transition duration-200 ${
               isSelected ? 'border-ember-500 bg-ember-500' : 'border-[#B5ADA0]/50'
-            }">
-              ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-charcoal-950"></span>' : ''}
-            </span>
+            }">${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-charcoal-950"></span>' : ''}</span>
             <span class="text-xs leading-snug">${opt.label}</span>
           </div>
-          <span class="text-[11px] font-bold shrink-0 ${opt.extra > 0 ? 'text-ember-600' : 'text-[#B5ADA0]/75'}">${extraLabel}</span>
+          <span data-extra-label class="text-[11px] font-bold shrink-0 ${opt.extra > 0 ? 'text-ember-600' : 'text-[#B5ADA0]/75'}">${extraLabel}</span>
         </button>
       `;
     }).join('');
@@ -881,16 +831,16 @@ function buildCardBackHTML(product) {
           ${ADDONS_BURGER.map(addon => {
             const count = flippedCardState.addonsQty[addon.id] || 0;
             return `
-              <div class="flex items-center justify-between px-3 py-2 rounded-xl border transition duration-200 ${count > 0 ? 'border-ember-500 bg-ember-500/10' : 'border-charcoal-700 bg-charcoal-800'}">
+              <div data-addon-row="${addon.id}" class="flex items-center justify-between px-3 py-2 rounded-xl border transition duration-200 ${count > 0 ? 'border-ember-500 bg-ember-500/10' : 'border-charcoal-700 bg-charcoal-800'}">
                 <div class="min-w-0 pr-2">
                   <p class="text-xs font-semibold text-cream-50 leading-tight">${addon.name}</p>
                   <p class="text-[11px] font-bold text-ember-600">+${formatCOP(addon.price)}</p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="event.stopPropagation(); changeFlipAddonQty('${product.id}', '${addon.id}', -1)"
+                  <button type="button" data-addon-minus="${addon.id}" onclick="event.stopPropagation(); changeFlipAddonQty('${product.id}', '${addon.id}', -1)"
                     class="w-6 h-6 rounded-lg border border-charcoal-700 bg-charcoal-900 hover:bg-charcoal-700 font-bold text-xs text-cream-50 flex items-center justify-center transition cursor-pointer ${count === 0 ? 'opacity-40' : ''}">−</button>
-                  <span class="w-4 text-center text-xs font-extrabold text-cream-50">${count}</span>
-                  <button type="button" onclick="event.stopPropagation(); changeFlipAddonQty('${product.id}', '${addon.id}', 1)"
+                  <span data-addon-qty="${addon.id}" class="w-4 text-center text-xs font-extrabold text-cream-50">${count}</span>
+                  <button type="button" data-addon-plus="${addon.id}" onclick="event.stopPropagation(); changeFlipAddonQty('${product.id}', '${addon.id}', 1)"
                     class="w-6 h-6 rounded-lg border border-charcoal-700 bg-charcoal-900 hover:bg-charcoal-700 font-bold text-xs text-cream-50 flex items-center justify-center transition cursor-pointer">+</button>
                 </div>
               </div>
@@ -939,7 +889,7 @@ function buildCardBackHTML(product) {
         <div class="flex items-center bg-charcoal-900 border border-charcoal-700 rounded-2xl p-0.5 shrink-0">
           <button type="button" onclick="event.stopPropagation(); changeFlipQty('${product.id}', -1)"
             class="w-8 h-8 rounded-xl hover:bg-charcoal-800 font-bold text-base text-cream-50 flex items-center justify-center transition cursor-pointer">−</button>
-          <span class="w-6 text-center font-extrabold text-xs text-cream-50">${flippedCardState.qty}</span>
+          <span data-flip-qty class="w-6 text-center font-extrabold text-xs text-cream-50">${flippedCardState.qty}</span>
           <button type="button" onclick="event.stopPropagation(); changeFlipQty('${product.id}', 1)"
             class="w-8 h-8 rounded-xl hover:bg-charcoal-800 font-bold text-base text-cream-50 flex items-center justify-center transition cursor-pointer">+</button>
         </div>
@@ -948,11 +898,89 @@ function buildCardBackHTML(product) {
           class="flex-1 py-2.5 px-3 rounded-2xl bg-ember-500 hover:bg-ember-600 active:scale-[0.99] text-charcoal-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-ember-500/20 transition duration-200 flex items-center justify-center gap-1.5 cursor-pointer">
           <span>Agregar al pedido</span>
           <span>·</span>
-          <span>${formatCOP(totalPrice)}</span>
+          <span data-flip-total>${formatCOP(totalPrice)}</span>
         </button>
       </div>
     </div>
   `;
+}
+
+function updateFlipCardInPlace(productId) {
+  const scene = document.querySelector(`[data-product-scene="${productId}"]`);
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!scene || !product) return false;
+
+  const back = scene.querySelector('.rdc-card-back');
+  if (!back) return false;
+
+  // Actualizar grupos obligatorios (término / papas) sin destruir ni animar el DOM
+  (product.requiredGroups || []).forEach(group => {
+    const selectedIdx = flippedCardState.selectedRequired[group.id] ?? 0;
+    group.options.forEach((opt, idx) => {
+      const btn = back.querySelector(`[data-flip-group="${group.id}"][data-flip-opt="${idx}"]`);
+      if (!btn) return;
+      const isSelected = idx === selectedIdx;
+      const extraLabel = opt.extra > 0
+        ? `+${formatCOP(opt.extra)}`
+        : (isSelected ? 'Incluido' : '');
+
+      btn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl border text-left transition duration-150 cursor-pointer ${
+        isSelected
+          ? 'border-ember-500 bg-ember-500/15 text-cream-50 font-semibold'
+          : 'border-charcoal-700 bg-charcoal-800 hover:bg-charcoal-700/70 text-[#B5ADA0]'
+      }`;
+
+      const circle = btn.querySelector('[data-radio-circle]');
+      if (circle) {
+        circle.className = `w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 transition duration-150 ${
+          isSelected ? 'border-ember-500 bg-ember-500' : 'border-[#B5ADA0]/50'
+        }`;
+        circle.innerHTML = isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-charcoal-950"></span>' : '';
+      }
+
+      const extraEl = btn.querySelector('[data-extra-label]');
+      if (extraEl) {
+        extraEl.textContent = extraLabel;
+        extraEl.className = `text-[11px] font-bold shrink-0 ${opt.extra > 0 ? 'text-ember-600' : 'text-[#B5ADA0]/75'}`;
+      }
+    });
+  });
+
+  // Actualizar adiciones en su lugar
+  if (product.hasAddons) {
+    ADDONS_BURGER.forEach(addon => {
+      const count = flippedCardState.addonsQty[addon.id] || 0;
+      const row = back.querySelector(`[data-addon-row="${addon.id}"]`);
+      if (row) {
+        row.className = `flex items-center justify-between px-3 py-2 rounded-xl border transition duration-150 ${
+          count > 0 ? 'border-ember-500 bg-ember-500/10' : 'border-charcoal-700 bg-charcoal-800'
+        }`;
+      }
+      const minusBtn = back.querySelector(`[data-addon-minus="${addon.id}"]`);
+      if (minusBtn) {
+        minusBtn.classList.toggle('opacity-40', count === 0);
+      }
+      const qtyEl = back.querySelector(`[data-addon-qty="${addon.id}"]`);
+      if (qtyEl) {
+        qtyEl.textContent = String(count);
+      }
+    });
+  }
+
+  // Actualizar cantidad y precio total
+  const qtyDisplay = back.querySelector('[data-flip-qty]');
+  if (qtyDisplay) {
+    qtyDisplay.textContent = String(flippedCardState.qty);
+  }
+
+  const totalDisplay = back.querySelector('[data-flip-total]');
+  if (totalDisplay) {
+    const unitPrice = calculateFlippedUnitPrice(product);
+    totalDisplay.textContent = formatCOP(unitPrice * flippedCardState.qty);
+  }
+
+  syncSceneHeight(scene);
+  return true;
 }
 
 function refreshFlippedCardDOM(productId) {
@@ -962,6 +990,10 @@ function refreshFlippedCardDOM(productId) {
 
   const inner = scene.querySelector('.rdc-flip-inner');
   if (!inner) return;
+
+  if (updateFlipCardInPlace(productId)) {
+    return;
+  }
 
   const oldBack = inner.querySelector('.rdc-card-back');
   if (oldBack) oldBack.remove();
@@ -977,14 +1009,9 @@ function collapseSceneImmediately(scene) {
   const back = scene.querySelector('.rdc-card-back');
   if (back) back.remove();
   if (inner && front) {
-    if (window.innerWidth < 640) {
-      inner.style.minHeight = '';
-      inner.style.height = '';
-    } else {
-      const frontHeight = front.offsetHeight || 410;
-      inner.style.minHeight = `${frontHeight}px`;
-      inner.style.height = `${frontHeight}px`;
-    }
+    const frontHeight = front.offsetHeight || 410;
+    inner.style.minHeight = `${frontHeight}px`;
+    inner.style.height = `${frontHeight}px`;
   }
 }
 
@@ -1028,7 +1055,10 @@ function flipProductCard(productId) {
   }
 
   scene.classList.remove('is-closing');
-  refreshFlippedCardDOM(productId);
+  const inner = scene.querySelector('.rdc-flip-inner');
+  const oldBack = inner?.querySelector('.rdc-card-back');
+  if (oldBack) oldBack.remove();
+  inner?.insertAdjacentHTML('beforeend', buildCardBackHTML(product));
   syncSceneHeight(scene);
 
   requestAnimationFrame(() => {
@@ -1064,11 +1094,10 @@ function closeFlippedCard() {
   scene.classList.remove('is-flipped');
   syncSceneHeight(scene);
 
-  const delay = window.innerWidth < 640 ? 220 : 940;
   flipCloseTimeout = setTimeout(() => {
     collapseSceneImmediately(scene);
     flipCloseTimeout = null;
-  }, delay);
+  }, 860);
 }
 
 function selectFlipRequiredOption(productId, groupId, optionIndex) {
@@ -1086,7 +1115,7 @@ function changeFlipAddonQty(productId, addonId, delta) {
   const current = flippedCardState.addonsQty[addonId] || 0;
   const next = Math.max(0, Math.min(5, current + delta));
   if (next === 0) delete flippedCardState.addonsQty[addonId];
-  else flippedCardState.addonsQty[addonId] = next;
+  else flippedCardState.addonsQty[addon.id] = next;
   refreshFlippedCardDOM(productId);
 }
 
@@ -1277,8 +1306,10 @@ function renderProducts() {
 }
 
 // =========================================================================
-// 6. CARRITO EN 2 PASOS (1: PEDIDO OK + BOTÓN OK | 2: DATOS ENTREGA + WHATSAPP)
+// 6. CARRITO EN 2 PASOS CON GIRO 3D (1: PEDIDO OK + BOTÓN OK | 2: DATOS ENTREGA)
 // =========================================================================
+let cartStepFlipTimer = null;
+
 function getCartSubtotal() {
   return cart.reduce((acc, item) => acc + item.unitPrice * item.qty, 0);
 }
@@ -1302,7 +1333,7 @@ function ensureCartStepControls() {
   if (!step1Footer) {
     step1Footer = document.createElement('div');
     step1Footer.id = 'rdc-step1-footer';
-    step1Footer.className = 'pt-3 border-t border-charcoal-700 space-y-2.5';
+    step1Footer.className = 'pt-3 border-t border-charcoal-700 space-y-2.5 rdc-cart-step-content';
     step1Footer.innerHTML = `
       <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-emerald-400 text-xs font-bold">
         <span>✓ Pedido listo y verificado</span>
@@ -1334,6 +1365,10 @@ function ensureCartStepControls() {
     `;
     form.insertAdjacentElement('afterbegin', step2Header);
   }
+
+  if (itemsContainer) itemsContainer.classList.add('rdc-cart-step-content');
+  if (subtotalBox) subtotalBox.classList.add('rdc-cart-step-content');
+  form.classList.add('rdc-cart-step-content');
 
   return { form, itemsContainer, subtotalBox, step1Footer, step2Header };
 }
@@ -1398,18 +1433,43 @@ function applyCartStepView() {
   if (sheet) sheet.scrollTop = 0;
 }
 
+function triggerCartStepFlip(targetStep) {
+  if (cartStep === targetStep) return;
+  const panel = document.getElementById('order-panel');
+  if (!panel) {
+    cartStep = targetStep;
+    applyCartStepView();
+    return;
+  }
+
+  prepareCartModalLayout(panel);
+  if (cartStepFlipTimer) {
+    clearTimeout(cartStepFlipTimer);
+    cartStepFlipTimer = null;
+  }
+
+  panel.classList.add('is-step-flipping');
+
+  cartStepFlipTimer = setTimeout(() => {
+    cartStep = targetStep;
+    applyCartStepView();
+    requestAnimationFrame(() => {
+      panel.classList.remove('is-step-flipping');
+    });
+    cartStepFlipTimer = null;
+  }, 360);
+}
+
 function goToDeliveryStep() {
   if (cart.length === 0) {
     showToast('Agrega al menos un producto primero.', 'error');
     return;
   }
-  cartStep = 'delivery';
-  applyCartStepView();
+  triggerCartStepFlip('delivery');
 }
 
 function backToOrderStep() {
-  cartStep = 'order';
-  applyCartStepView();
+  triggerCartStepFlip('order');
 }
 
 function renderCart() {
@@ -1528,7 +1588,13 @@ function openCartDrawer() {
   const panel = document.getElementById('order-panel');
   if (!panel) return;
 
+  if (cartStepFlipTimer) {
+    clearTimeout(cartStepFlipTimer);
+    cartStepFlipTimer = null;
+  }
+
   cartStep = 'order';
+  panel.classList.remove('is-step-flipping');
   prepareCartModalLayout(panel);
   applyCartStepView();
 
@@ -1551,6 +1617,12 @@ function closeCartDrawer() {
   const panel = document.getElementById('order-panel');
   if (!panel) return;
 
+  if (cartStepFlipTimer) {
+    clearTimeout(cartStepFlipTimer);
+    cartStepFlipTimer = null;
+  }
+
+  panel.classList.remove('is-step-flipping');
   panel.classList.add('hidden');
   panel.classList.remove('flex');
   panel.style.display = 'none';
