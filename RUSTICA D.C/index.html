@@ -184,6 +184,14 @@
         opacity: 0.3;
       }
     }
+
+    /* ==================== ROTACIÓN SUAVE DE PUBLICACIONES DE INSTAGRAM ==================== */
+    .rdc-ig-photo {
+      transition: transform 0.7s ease, opacity 0.45s ease;
+    }
+    .rdc-ig-photo.is-swapping {
+      opacity: 0.15;
+    }
   </style>
 </head>
 <body class="bg-charcoal-950 text-cream-50 font-sans antialiased selection:bg-ember-500 selection:text-charcoal-950">
@@ -347,24 +355,25 @@
             </a>
           </div>
 
-          <!-- Mosaico visual asimétrico sin bordes pesados ni recuadros de panel -->
+          <!-- Mosaico visual asimétrico con rotación dispar de 8 imágenes (insta1.jpg a insta8.jpg) sin repetir en 4 casillas -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-            <!-- Pieza visual principal -->
+            <!-- Casilla 1: Pieza visual principal -->
             <a
+              data-ig-slot="0"
               href="https://www.instagram.com/rusticadc"
               target="_blank"
               rel="noopener noreferrer"
               class="group relative lg:col-span-6 min-h-[340px] sm:min-h-[410px] rounded-2xl overflow-hidden flex flex-col justify-between p-6 transition duration-500"
             >
               <img
-                src="./img/bacon_fire.webp"
-                alt="Publicación de Instagram: Bacon Fire en la parrilla"
-                class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
+                src="./img/insta1.jpg"
+                alt="Publicación de Instagram de Rústica DC"
+                class="rdc-ig-photo absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15 group-hover:from-black/80 transition duration-500"></div>
 
               <div class="relative z-10 flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-xs text-[10px] font-bold uppercase tracking-[0.2em] text-white">
+                <span data-ig-badge class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-xs text-[10px] font-bold uppercase tracking-[0.2em] text-white">
                   Reel · Parrilla
                 </span>
                 <span class="w-8 h-8 rounded-full bg-black/65 backdrop-blur-xs text-white flex items-center justify-center text-xs group-hover:bg-ember-500 group-hover:text-charcoal-950 transition">
@@ -373,93 +382,98 @@
               </div>
 
               <div class="relative z-10 space-y-1.5 max-w-md">
-                <p class="font-bebas text-3xl sm:text-4xl tracking-wider uppercase text-white leading-none">
+                <p data-ig-title class="font-bebas text-3xl sm:text-4xl tracking-wider uppercase text-white leading-none">
                   El sellado que prende el antojo
                 </p>
-                <p class="text-xs sm:text-sm text-cream-50/85">
+                <p data-ig-desc class="text-xs sm:text-sm text-cream-50/85">
                   Mira cómo sale el fuego y la tocineta en cada orden de Rústica DC.
                 </p>
               </div>
             </a>
 
-            <!-- Columna derecha con dos piezas visuales apiladas -->
+            <!-- Columna derecha con tres casillas (2, 3 y 4) -->
             <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Casilla 2 -->
               <a
+                data-ig-slot="1"
                 href="https://www.instagram.com/rusticadc"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="group relative min-h-[240px] sm:min-h-[320px] rounded-2xl overflow-hidden flex flex-col justify-between p-5 transition duration-500"
               >
                 <img
-                  src="./img/bacon_fire.webp"
-                  alt="Publicación de Instagram: Combos y sabor"
-                  class="absolute inset-0 w-full h-full object-cover object-left group-hover:scale-105 transition duration-700"
+                  src="./img/insta2.jpg"
+                  alt="Publicación de Instagram de Rústica DC"
+                  class="rdc-ig-photo absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 group-hover:from-black/80 transition duration-500"></div>
 
-                <span class="relative z-10 self-start px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-xs text-[10px] font-bold uppercase tracking-[0.2em] text-ember-500">
+                <span data-ig-badge class="relative z-10 self-start px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-xs text-[10px] font-bold uppercase tracking-[0.2em] text-ember-500">
                   Carrusel
                 </span>
 
                 <div class="relative z-10 space-y-1">
-                  <p class="font-bebas text-2xl sm:text-3xl tracking-wider uppercase text-white leading-none">
+                  <p data-ig-title class="font-bebas text-2xl sm:text-3xl tracking-wider uppercase text-white leading-none">
                     Favoritos de la casa
                   </p>
-                  <p class="text-xs text-cream-50/80">
+                  <p data-ig-desc class="text-xs text-cream-50/80">
                     Las combinaciones que más piden en mesa y domicilio.
                   </p>
                 </div>
               </a>
 
+              <!-- Casilla 3 -->
               <a
+                data-ig-slot="2"
                 href="https://www.instagram.com/rusticadc"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="group relative min-h-[240px] sm:min-h-[320px] rounded-2xl overflow-hidden flex flex-col justify-between p-5 transition duration-500"
               >
                 <img
-                  src="./img/logo_rustica.webp"
-                  alt="Publicación de Instagram: Sedes Calle 80 y Carrera 24"
-                  class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
+                  src="./img/insta3.jpg"
+                  alt="Publicación de Instagram de Rústica DC"
+                  class="rdc-ig-photo absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/25 group-hover:from-black/80 transition duration-500"></div>
 
-                <span class="relative z-10 self-start px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-xs text-[10px] font-bold uppercase tracking-[0.2em] text-white">
+                <span data-ig-badge class="relative z-10 self-start px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-xs text-[10px] font-bold uppercase tracking-[0.2em] text-white">
                   Post · Sedes
                 </span>
 
                 <div class="relative z-10 space-y-1">
-                  <p class="font-bebas text-2xl sm:text-3xl tracking-wider uppercase text-white leading-none">
+                  <p data-ig-title class="font-bebas text-2xl sm:text-3xl tracking-wider uppercase text-white leading-none">
                     Calle 80 &amp; Carrera 24
                   </p>
-                  <p class="text-xs text-cream-50/80">
+                  <p data-ig-desc class="text-xs text-cream-50/80">
                     Novedades, horarios y parche en nuestras dos sedes.
                   </p>
                 </div>
               </a>
 
-              <!-- Franja visual panorámica inferior en la columna derecha -->
+              <!-- Casilla 4: Franja visual panorámica inferior en la columna derecha -->
               <a
+                data-ig-slot="3"
                 href="https://www.instagram.com/rusticadc"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="group relative sm:col-span-2 min-h-[150px] rounded-2xl overflow-hidden flex items-end justify-between gap-4 p-5 transition duration-500"
               >
                 <img
-                  src="./img/bacon_fire.webp"
-                  alt="Publicación de Instagram: Comunidad Rústica DC"
-                  class="absolute inset-0 w-full h-full object-cover object-bottom group-hover:scale-105 transition duration-700"
+                  src="./img/insta4.jpg"
+                  alt="Publicación de Instagram de Rústica DC"
+                  class="rdc-ig-photo absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105"
                 />
                 <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/40 group-hover:from-black/80 transition duration-500"></div>
 
                 <div class="relative z-10 space-y-1">
-                  <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-ember-500">
+                  <span data-ig-badge class="text-[10px] font-bold uppercase tracking-[0.22em] text-ember-500">
                     Comunidad #RusticaDC
                   </span>
-                  <p class="font-bebas text-2xl sm:text-3xl tracking-wider uppercase text-white leading-none">
+                  <p data-ig-title class="font-bebas text-2xl sm:text-3xl tracking-wider uppercase text-white leading-none">
                     Etiquétanos en tu pedido
                   </p>
-                  <p class="text-xs text-cream-50/80">
+                  <p data-ig-desc class="text-xs text-cream-50/80">
                     Comparte tus fotos y reacciona a lo que sale de cocina.
                   </p>
                 </div>
@@ -837,6 +851,184 @@
 
   <script src="app.js"></script>
   <script>
+    // ==================== ROTACIÓN DISPAR DE 8 IMÁGENES EN 4 CASILLAS (MISMA DURACIÓN EN PANTALLA) ====================
+    (function () {
+      // Cada publicación permanece visible exactamente `DISPLAY_DURATION_MS` en pantalla,
+      // pero cada casilla arranca su ciclo en un momento distinto (`slotStaggerMs`)
+      // para que cambien en tiempos dispares sin sincronizarse todas a la vez.
+      const DISPLAY_DURATION_MS = 5000; // Tiempo exacto que cada foto dura en pantalla (5 s)
+      const SLOT_STAGGER_MS = [0, 1300, 2700, 4100]; // Desfase inicial de cada casilla (0..3)
+
+      const igPosts = [
+        {
+          img: "./img/insta1.jpg",
+          url: "https://www.instagram.com/rusticadc",
+          badge: "Reel · Parrilla",
+          title: "El sellado que prende el antojo",
+          desc: "Mira cómo sale el fuego y la tocineta en cada orden de Rústica DC."
+        },
+        {
+          img: "./img/insta2.jpg",
+          url: "https://www.instagram.com/rusticadc",
+          badge: "Carrusel",
+          title: "Favoritos de la casa",
+          desc: "Las combinaciones que más piden en mesa y domicilio."
+        },
+        {
+          img: "./img/insta3.jpg",
+          url: "https://www.instagram.com/rusticadc",
+          badge: "Post · Sedes",
+          title: "Calle 80 & Carrera 24",
+          desc: "Novedades, horarios y parche en nuestras dos sedes."
+        },
+        {
+          img: "./img/insta4.jpg",
+          url: "https://www.instagram.com/rusticadc",
+          badge: "Comunidad #RusticaDC",
+          title: "Etiquétanos en tu pedido",
+          desc: "Comparte tus fotos y reacciona a lo que sale de cocina."
+        },
+        {
+          img: "./img/insta5.jpg",
+          url: "https://www.instagram.com/rusticadc",
+          badge: "Reel · Cocina",
+          title: "Sabor rústico recién salido",
+          desc: "Carne sellada al punto y pan suave en cada entrega."
+        },
+        {
+          img: "./img/insta6.jpg",
+          url: "https://www.instagram.com/rusticadc",
+          badge: "Carrusel · Menú",
+          title: "Para compartir en parche",
+          desc: "Entradas y porciones ideales para acompañar tu pedido."
+        },
+        {
+          img: "./img/insta7.jpg",
+          url: "https://www.instagram.com/rusticadc",
+          badge: "Post · Bogotá",
+          title: "Noches de Rústica DC",
+          desc: "Visítanos o pide directo por WhatsApp en Bogotá."
+        },
+        {
+          img: "./img/insta8.jpg",
+          url: "https://www.instagram.com/rusticadc",
+          badge: "Reel · Antojo",
+          title: "Un mordisco y se entiende todo",
+          desc: "Descubre por qué todos vuelven por su favorita."
+        }
+      ];
+
+      const slots = Array.from(document.querySelectorAll("[data-ig-slot]"));
+      if (slots.length === 0 || igPosts.length < slots.length) return;
+
+      slots.sort((a, b) => Number(a.dataset.igSlot) - Number(b.dataset.igSlot));
+
+      igPosts.forEach((post) => {
+        const preloader = new Image();
+        preloader.src = post.img;
+      });
+
+      // Estado actual de cada casilla (índice dentro de `igPosts`)
+      const currentPostBySlot = slots.map((_, idx) => idx % igPosts.length);
+      const timeouts = [];
+      const intervals = [];
+
+      function pickNextUniquePostIndex(slotPos) {
+        const activeIndices = new Set(currentPostBySlot);
+        // Liberamos el índice actual de esta casilla para que pueda tomar cualquier otra
+        // imagen de las 8 que NO esté visible en las otras 3 casillas.
+        activeIndices.delete(currentPostBySlot[slotPos]);
+
+        const available = [];
+        for (let i = 0; i < igPosts.length; i++) {
+          if (!activeIndices.has(i)) {
+            available.push(i);
+          }
+        }
+
+        if (available.length === 0) {
+          return (currentPostBySlot[slotPos] + 1) % igPosts.length;
+        }
+
+        // Avanza de forma ordenada entre las disponibles evitando repetir la actual si hay más opciones
+        const candidatesWithoutCurrent = available.filter((idx) => idx !== currentPostBySlot[slotPos]);
+        const pool = candidatesWithoutCurrent.length > 0 ? candidatesWithoutCurrent : available;
+        const currentPosInPool = pool.indexOf(currentPostBySlot[slotPos]);
+        return pool[(currentPosInPool + 1) % pool.length];
+      }
+
+      function renderSlot(slotPos, postIndex, animate) {
+        const slotEl = slots[slotPos];
+        const post = igPosts[postIndex];
+        if (!slotEl || !post) return;
+
+        currentPostBySlot[slotPos] = postIndex;
+        slotEl.setAttribute("href", post.url);
+
+        const imgEl = slotEl.querySelector(".rdc-ig-photo");
+        const badgeEl = slotEl.querySelector("[data-ig-badge]");
+        const titleEl = slotEl.querySelector("[data-ig-title]");
+        const descEl = slotEl.querySelector("[data-ig-desc]");
+
+        const applyContent = () => {
+          if (badgeEl) badgeEl.textContent = post.badge;
+          if (titleEl) titleEl.textContent = post.title;
+          if (descEl) descEl.textContent = post.desc;
+        };
+
+        if (!imgEl) {
+          applyContent();
+          return;
+        }
+
+        if (!animate) {
+          imgEl.src = post.img;
+          imgEl.alt = `${post.title} — Instagram @rusticadc`;
+          applyContent();
+          return;
+        }
+
+        imgEl.classList.add("is-swapping");
+        const swapTimeout = window.setTimeout(() => {
+          imgEl.src = post.img;
+          imgEl.alt = `${post.title} — Instagram @rusticadc`;
+          applyContent();
+          imgEl.classList.remove("is-swapping");
+        }, 220);
+        timeouts.push(swapTimeout);
+      }
+
+      // Render inicial: 4 imágenes distintas (insta1.jpg a insta4.jpg)
+      slots.forEach((_, slotPos) => {
+        renderSlot(slotPos, slotPos % igPosts.length, false);
+      });
+
+      // Cada casilla usa exactamente el mismo intervalo DISPLAY_DURATION_MS en pantalla,
+      // pero empieza con su propio desfase SLOT_STAGGER_MS para cambiar en momentos distintos.
+      if (igPosts.length > slots.length) {
+        slots.forEach((_, slotPos) => {
+          const delayMs = SLOT_STAGGER_MS[slotPos] ?? (slotPos * 1200);
+
+          const startTimeout = window.setTimeout(() => {
+            renderSlot(slotPos, pickNextUniquePostIndex(slotPos), true);
+
+            const intervalId = window.setInterval(() => {
+              renderSlot(slotPos, pickNextUniquePostIndex(slotPos), true);
+            }, DISPLAY_DURATION_MS);
+
+            intervals.push(intervalId);
+          }, delayMs);
+
+          timeouts.push(startTimeout);
+        });
+      }
+
+      window.addEventListener("beforeunload", () => {
+        timeouts.forEach((id) => window.clearTimeout(id));
+        intervals.forEach((id) => window.clearInterval(id));
+      });
+    })();
+
     // ==================== ANIMACIÓN DE MASCOTA AL BAJAR Y ESCONDERSE AL PASAR ====================
     (function () {
       const wrapEl = document.getElementById("rdc-mascot-wrap");
