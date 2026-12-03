@@ -566,18 +566,19 @@ function ensureMenuSlideStyles() {
       display: none !important;
     }
 
-    /* Ventana compacta anclada al costado derecho con giro 3D al cambiar de paso */
+    /* Ventana compacta centrada en pantalla con giro 3D limpio (0 -> 90deg cambio -> 0deg) y sin barra fea */
     #order-panel.rdc-cart-modal {
       position: fixed !important;
-      top: 16px !important;
-      right: 16px !important;
+      top: 50% !important;
+      left: 50% !important;
+      right: auto !important;
       bottom: auto !important;
-      left: auto !important;
+      transform: translate(-50%, -50%) !important;
       z-index: 70 !important;
       width: 92vw !important;
-      max-width: 390px !important;
+      max-width: 400px !important;
       height: auto !important;
-      max-height: calc(100dvh - 32px) !important;
+      max-height: calc(100dvh - 28px) !important;
       margin: 0 !important;
       padding: 0 !important;
       display: flex !important;
@@ -586,42 +587,67 @@ function ensureMenuSlideStyles() {
       border: none !important;
       box-shadow: none !important;
       overflow: visible !important;
-      perspective: 1500px !important;
+      perspective: 1600px !important;
     }
     #order-panel.rdc-cart-modal.hidden {
       display: none !important;
     }
     #order-panel.rdc-cart-modal > .rdc-cart-sheet {
       width: 100% !important;
-      max-height: calc(100dvh - 32px) !important;
+      max-height: calc(100dvh - 28px) !important;
       display: flex !important;
       flex-direction: column !important;
       overflow-y: auto !important;
+      overflow-x: hidden !important;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
       background-color: #161513 !important;
       border: 1px solid #35312c !important;
       border-radius: 24px !important;
-      box-shadow: -14px 12px 44px rgba(0, 0, 0, 0.78) !important;
-      transform-style: preserve-3d !important;
-      backface-visibility: hidden !important;
-      -webkit-backface-visibility: hidden !important;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease !important;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85) !important;
+      transform-origin: center center;
+      transform: rotateY(0deg) scale(1);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
-    #order-panel.rdc-cart-modal.is-step-flipping > .rdc-cart-sheet {
-      transform: rotateY(180deg) !important;
+    #order-panel.rdc-cart-modal.is-flip-out-forward > .rdc-cart-sheet {
+      transform: rotateY(90deg) scale(0.96) !important;
+      transition: transform 0.26s cubic-bezier(0.4, 0, 1, 1) !important;
     }
-    #order-panel.rdc-cart-modal.is-step-flipping .rdc-cart-step-content {
-      transform: rotateY(180deg);
+    #order-panel.rdc-cart-modal.is-flip-out-back > .rdc-cart-sheet {
+      transform: rotateY(-90deg) scale(0.96) !important;
+      transition: transform 0.26s cubic-bezier(0.4, 0, 1, 1) !important;
+    }
+    #order-panel.rdc-cart-modal.is-flip-prep-forward > .rdc-cart-sheet {
+      transform: rotateY(-90deg) scale(0.96) !important;
+      transition: none !important;
+    }
+    #order-panel.rdc-cart-modal.is-flip-prep-back > .rdc-cart-sheet {
+      transform: rotateY(90deg) scale(0.96) !important;
+      transition: none !important;
+    }
+    #order-panel.rdc-cart-modal > .rdc-cart-sheet::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+    #order-panel.rdc-cart-modal * {
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    #order-panel.rdc-cart-modal *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
     }
     @media (min-width: 640px) {
       #order-panel.rdc-cart-modal {
-        top: 24px !important;
-        right: 24px !important;
-        width: 400px !important;
-        max-width: 400px !important;
-        max-height: calc(100dvh - 48px) !important;
+        width: 410px !important;
+        max-width: 410px !important;
+        max-height: calc(100dvh - 44px) !important;
       }
       #order-panel.rdc-cart-modal > .rdc-cart-sheet {
-        max-height: calc(100dvh - 48px) !important;
+        max-height: calc(100dvh - 44px) !important;
       }
     }
   `;
@@ -1115,7 +1141,7 @@ function changeFlipAddonQty(productId, addonId, delta) {
   const current = flippedCardState.addonsQty[addonId] || 0;
   const next = Math.max(0, Math.min(5, current + delta));
   if (next === 0) delete flippedCardState.addonsQty[addonId];
-  else flippedCardState.addonsQty[addon.id] = next;
+  else flippedCardState.addonsQty[addonId] = next;
   refreshFlippedCardDOM(productId);
 }
 
@@ -1433,6 +1459,22 @@ function applyCartStepView() {
   if (sheet) sheet.scrollTop = 0;
 }
 
+function resetCartFlipClasses(panel) {
+  if (!panel) return;
+  panel.classList.remove(
+    'is-step-flipping',
+    'is-flip-out-forward',
+    'is-flip-out-back',
+    'is-flip-prep-forward',
+    'is-flip-prep-back'
+  );
+  const sheet = panel.querySelector('.rdc-cart-sheet');
+  if (sheet) {
+    sheet.style.transition = '';
+    sheet.style.transform = '';
+  }
+}
+
 function triggerCartStepFlip(targetStep) {
   if (cartStep === targetStep) return;
   const panel = document.getElementById('order-panel');
@@ -1448,16 +1490,24 @@ function triggerCartStepFlip(targetStep) {
     cartStepFlipTimer = null;
   }
 
-  panel.classList.add('is-step-flipping');
+  const isForward = targetStep === 'delivery';
+  resetCartFlipClasses(panel);
+  panel.classList.add(isForward ? 'is-flip-out-forward' : 'is-flip-out-back');
 
   cartStepFlipTimer = setTimeout(() => {
     cartStep = targetStep;
     applyCartStepView();
+
+    panel.classList.remove('is-flip-out-forward', 'is-flip-out-back');
+    panel.classList.add(isForward ? 'is-flip-prep-forward' : 'is-flip-prep-back');
+    void panel.offsetWidth;
+
     requestAnimationFrame(() => {
-      panel.classList.remove('is-step-flipping');
+      panel.classList.remove('is-flip-prep-forward', 'is-flip-prep-back');
     });
+
     cartStepFlipTimer = null;
-  }, 360);
+  }, 270);
 }
 
 function goToDeliveryStep() {
@@ -1594,7 +1644,7 @@ function openCartDrawer() {
   }
 
   cartStep = 'order';
-  panel.classList.remove('is-step-flipping');
+  resetCartFlipClasses(panel);
   prepareCartModalLayout(panel);
   applyCartStepView();
 
@@ -1622,7 +1672,7 @@ function closeCartDrawer() {
     cartStepFlipTimer = null;
   }
 
-  panel.classList.remove('is-step-flipping');
+  resetCartFlipClasses(panel);
   panel.classList.add('hidden');
   panel.classList.remove('flex');
   panel.style.display = 'none';
