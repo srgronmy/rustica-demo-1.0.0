@@ -125,9 +125,68 @@
       transform: rotateY(180deg);
       overflow-y: auto;
     }
+
+    /* ==================== MASCOTA DE FONDO CON ANIMACIÓN POR SCROLL ==================== */
+    .rdc-mascot-backdrop-zone {
+      position: relative;
+      overflow-x: clip;
+    }
+    .rdc-mascot-bg-wrap {
+      position: absolute;
+      top: 2000px;
+      right: -130px;
+      width: min(1080px, 95vw);
+      height: 1220px;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+    }
+    .rdc-mascot-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: top right;
+      /* Estado escondido por defecto: desplazada a la derecha y oculta */
+      opacity: 0;
+      transform: translate3d(170px, 48px, 0) rotate(-6deg);
+      transform-origin: 65% 30%;
+      transition:
+        opacity 10s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 20s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+      -webkit-mask-image:
+        radial-gradient(ellipse 76% 74% at 60% 45%, rgba(0, 0, 0, 1) 34%, rgba(0, 0, 0, 0) 100%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 9%, rgba(0, 0, 0, 1) 86%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(ellipse 76% 74% at 60% 45%, rgba(0, 0, 0, 1) 34%, rgba(0, 0, 0, 0) 100%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 9%, rgba(0, 0, 0, 1) 86%, rgba(0, 0, 0, 0) 100%);
+      mask-composite: intersect;
+    }
+    /* Estado visible cuando entra en el rango de scroll */
+    .rdc-mascot-bg-img.is-peeking {
+      opacity: 0.3;
+      transform: translate3d(0, 0, 0) rotate(-12deg);
+    }
+
+    @media (max-width: 639px) {
+      .rdc-mascot-bg-wrap {
+        top: 5650px; /* Ajuste para móvil por el apilamiento en 1 columna */
+        right: -110px;
+        width: 115vw;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rdc-mascot-bg-img {
+        transition: none;
+        transform: rotate(-12deg);
+        opacity: 0.3;
+      }
+    }
   </style>
 </head>
-<body class="bg-charcoal-950 text-cream-50 font-sans antialiased selection:bg-ember-500 selection:text-charcoal-950 pb-16">
+<body class="bg-charcoal-950 text-cream-50 font-sans antialiased selection:bg-ember-500 selection:text-charcoal-950">
 
   <!-- Contenedor de notificaciones flotantes (sin alert) -->
   <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full px-4 sm:px-0"></div>
@@ -200,23 +259,360 @@
     </div>
   </nav>
 
-  <!-- CONTENIDO PRINCIPAL: CATÁLOGO A ANCHO COMPLETO (SIN VENTANA LATERAL FIJA) -->
-  <main id="menu-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-    <section>
-      <div id="category-header-box" class="mb-6 px-1 rdc-category-enter">
-        <h2 id="category-title" class="font-bebas rdc-category-title text-cream-50 uppercase">Hamburguesas</h2>
-        <span id="category-count" class="hidden"></span>
-        <p id="category-subtitle" class="text-sm sm:text-base text-cream-100/85 mt-2.5 leading-relaxed tracking-[0.015em] max-w-2xl">
-          Carne artesanal jugosa, pan suave y combinaciones sin rodeos. Pide tu término favorito y súmale papas si quieres subir el nivel.
-        </p>
-      </div>
+  <!-- ZONA CONTINUA DE FONDO CON MASCOTA (MENÚ + EXPERIENCIA/INSTAGRAM) -->
+  <div class="rdc-mascot-backdrop-zone">
+    <!-- Mascota integrada en el fondo con animación al bajar y esconderse al pasar -->
+    <div id="rdc-mascot-wrap" aria-hidden="true" class="rdc-mascot-bg-wrap">
+      <img
+        id="rdc-mascot-img"
+        src="./img/mascota.jpg"
+        alt=""
+        onerror="this.parentElement.style.display='none'"
+        class="rdc-mascot-bg-img"
+      />
+    </div>
 
-      <!-- Grid de productos -->
-      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-        <!-- Renderizado dinámico -->
+    <!-- CONTENIDO PRINCIPAL: CATÁLOGO A ANCHO COMPLETO (SIN VENTANA LATERAL FIJA) -->
+    <main id="menu-section" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <section>
+        <div id="category-header-box" class="mb-6 px-1 rdc-category-enter">
+          <h2 id="category-title" class="font-bebas rdc-category-title text-cream-50 uppercase">Hamburguesas</h2>
+          <span id="category-count" class="hidden"></span>
+          <p id="category-subtitle" class="text-sm sm:text-base text-cream-100/85 mt-2.5 leading-relaxed tracking-[0.015em] max-w-2xl">
+            Carne artesanal jugosa, pan suave y combinaciones sin rodeos. Pide tu término favorito y súmale papas si quieres subir el nivel.
+          </p>
+        </div>
+
+        <!-- Grid de productos -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+          <!-- Renderizado dinámico -->
+        </div>
+      </section>
+    </main>
+
+    <!-- SECCIÓN INTEGRADA: CALIFICA TU EXPERIENCIA + COMUNIDAD EN INSTAGRAM -->
+    <section
+      id="experiencia-instagram"
+      aria-labelledby="experiencia-title"
+      class="relative pt-16 pb-8 overflow-hidden"
+    >
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- Bloque 1: Califica tu experiencia integrado directamente sobre la página (sin caja contenedora) -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
+          <div class="space-y-2.5 max-w-2xl">
+            <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-ember-500">
+              Tu opinión cuenta · Rústica DC
+            </p>
+            <h2 id="experiencia-title" class="font-bebas text-4xl sm:text-6xl tracking-wider uppercase text-white leading-[0.98]">
+              Califica tu experiencia
+            </h2>
+            <p class="text-sm sm:text-base text-cream-50/85 leading-relaxed">
+              ¿Cómo estuvo la hamburguesa, las papas y el servicio? Cuéntanos en menos de un minuto y ayúdanos a mejorar cada pedido.
+            </p>
+          </div>
+
+          <div class="shrink-0">
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSc8VJIoSXST1mpMoitv6q0P7D19K-6MvrZYg1OUPs0m1CEf1w/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-[#6b151a] hover:bg-[#821a20] active:scale-[0.99] text-white font-bold text-sm tracking-wide transition shadow-lg shadow-black/40 cursor-pointer"
+            >
+              <span>Calificar ahora</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bloque 2: Publicaciones de Instagram visuales y directas sobre la página -->
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-cream-50/60">
+                En vivo desde Bogotá
+              </p>
+              <h3 class="font-bebas text-3xl sm:text-5xl tracking-wider uppercase text-white leading-none mt-1">
+                Publicaciones de Instagram
+              </h3>
+            </div>
+
+            <a
+              href="https://www.instagram.com/rusticadc"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-cream-50/90 hover:text-ember-500 transition self-start sm:self-auto"
+            >
+              <span>Seguir a @rusticadc</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Mosaico visual asimétrico sin bordes pesados ni recuadros de panel -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <!-- Pieza visual principal -->
+            <a
+              href="https://www.instagram.com/rusticadc"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative lg:col-span-6 min-h-[340px] sm:min-h-[410px] rounded-2xl overflow-hidden flex flex-col justify-between p-6 transition duration-500"
+            >
+              <img
+                src="./img/bacon_fire.webp"
+                alt="Publicación de Instagram: Bacon Fire en la parrilla"
+                class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15 group-hover:from-black/80 transition duration-500"></div>
+
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-xs text-[10px] font-bold uppercase tracking-[0.2em] text-white">
+                  Reel · Parrilla
+                </span>
+                <span class="w-8 h-8 rounded-full bg-black/65 backdrop-blur-xs text-white flex items-center justify-center text-xs group-hover:bg-ember-500 group-hover:text-charcoal-950 transition">
+                  ▶
+                </span>
+              </div>
+
+              <div class="relative z-10 space-y-1.5 max-w-md">
+                <p class="font-bebas text-3xl sm:text-4xl tracking-wider uppercase text-white leading-none">
+                  El sellado que prende el antojo
+                </p>
+                <p class="text-xs sm:text-sm text-cream-50/85">
+                  Mira cómo sale el fuego y la tocineta en cada orden de Rústica DC.
+                </p>
+              </div>
+            </a>
+
+            <!-- Columna derecha con dos piezas visuales apiladas -->
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <a
+                href="https://www.instagram.com/rusticadc"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group relative min-h-[240px] sm:min-h-[320px] rounded-2xl overflow-hidden flex flex-col justify-between p-5 transition duration-500"
+              >
+                <img
+                  src="./img/bacon_fire.webp"
+                  alt="Publicación de Instagram: Combos y sabor"
+                  class="absolute inset-0 w-full h-full object-cover object-left group-hover:scale-105 transition duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 group-hover:from-black/80 transition duration-500"></div>
+
+                <span class="relative z-10 self-start px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-xs text-[10px] font-bold uppercase tracking-[0.2em] text-ember-500">
+                  Carrusel
+                </span>
+
+                <div class="relative z-10 space-y-1">
+                  <p class="font-bebas text-2xl sm:text-3xl tracking-wider uppercase text-white leading-none">
+                    Favoritos de la casa
+                  </p>
+                  <p class="text-xs text-cream-50/80">
+                    Las combinaciones que más piden en mesa y domicilio.
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href="https://www.instagram.com/rusticadc"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group relative min-h-[240px] sm:min-h-[320px] rounded-2xl overflow-hidden flex flex-col justify-between p-5 transition duration-500"
+              >
+                <img
+                  src="./img/logo_rustica.webp"
+                  alt="Publicación de Instagram: Sedes Calle 80 y Carrera 24"
+                  class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/25 group-hover:from-black/80 transition duration-500"></div>
+
+                <span class="relative z-10 self-start px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-xs text-[10px] font-bold uppercase tracking-[0.2em] text-white">
+                  Post · Sedes
+                </span>
+
+                <div class="relative z-10 space-y-1">
+                  <p class="font-bebas text-2xl sm:text-3xl tracking-wider uppercase text-white leading-none">
+                    Calle 80 &amp; Carrera 24
+                  </p>
+                  <p class="text-xs text-cream-50/80">
+                    Novedades, horarios y parche en nuestras dos sedes.
+                  </p>
+                </div>
+              </a>
+
+              <!-- Franja visual panorámica inferior en la columna derecha -->
+              <a
+                href="https://www.instagram.com/rusticadc"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group relative sm:col-span-2 min-h-[150px] rounded-2xl overflow-hidden flex items-end justify-between gap-4 p-5 transition duration-500"
+              >
+                <img
+                  src="./img/bacon_fire.webp"
+                  alt="Publicación de Instagram: Comunidad Rústica DC"
+                  class="absolute inset-0 w-full h-full object-cover object-bottom group-hover:scale-105 transition duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/40 group-hover:from-black/80 transition duration-500"></div>
+
+                <div class="relative z-10 space-y-1">
+                  <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-ember-500">
+                    Comunidad #RusticaDC
+                  </span>
+                  <p class="font-bebas text-2xl sm:text-3xl tracking-wider uppercase text-white leading-none">
+                    Etiquétanos en tu pedido
+                  </p>
+                  <p class="text-xs text-cream-50/80">
+                    Comparte tus fotos y reacciona a lo que sale de cocina.
+                  </p>
+                </div>
+
+                <span class="relative z-10 shrink-0 px-3.5 py-2 rounded-xl bg-white/10 group-hover:bg-ember-500 group-hover:text-charcoal-950 backdrop-blur-xs text-xs font-bold text-white transition">
+                  Ver en IG ↗
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-  </main>
+  </div>
+
+  <!-- PIE DE PÁGINA (TRANSICIÓN GRADUAL NEGRO -> ROJO VINO RÚSTICA DC) -->
+  <footer
+    id="rdc-site-footer"
+    style="background: linear-gradient(180deg, #000000 0%, #090605 28%, #1a0806 58%, #340a07 82%, #4d0e0a 100%);"
+    class="relative mt-12 sm:mt-20 text-cream-50 overflow-hidden"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-16 pb-6 sm:pb-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-14 items-start">
+        <!-- Columna izquierda: Logo oficial, Direcciones y Redes -->
+        <div class="space-y-3.5 sm:space-y-6">
+          <a href="#" class="inline-flex items-center gap-3.5 group">
+            <img
+              src="./img/logo-rdc-blanco.png"
+              alt="Logo Rústica D.C."
+              class="h-14 w-14 sm:h-20 sm:w-20 object-contain select-none drop-shadow-[0_6px_16px_rgba(0,0,0,0.65)] transition-transform duration-300 group-hover:scale-105"
+            />
+          </a>
+
+          <div class="space-y-1.5 text-sm sm:text-[15px] text-cream-50/95 leading-relaxed">
+            <p class="font-bold text-white">Direcciones:</p>
+            <p>Calle 80 #14-18 Bogotá</p>
+            <p>Carrera 24 #39- 22</p>
+          </div>
+
+          <div class="flex items-center gap-3 pt-1">
+            <!-- TikTok -->
+            <a
+              href="https://www.tiktok.com/@rusticadc"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok de Rústica DC"
+              title="TikTok"
+              class="w-10 h-10 rounded-full bg-[#1a1817]/90 hover:bg-black text-white border border-white/10 flex items-center justify-center transition duration-200 shadow-md"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a
+              href="https://www.instagram.com/rusticadc"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de Rústica DC"
+              title="Instagram"
+              class="w-10 h-10 rounded-full bg-[#1a1817]/90 hover:bg-black text-white border border-white/10 flex items-center justify-center transition duration-200 shadow-md"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Lo más pedido -->
+        <div class="space-y-3 sm:space-y-4 md:pl-8">
+          <h3 class="font-bebas text-2xl sm:text-[28px] tracking-wider uppercase text-white">
+            LO MÁS PEDIDO
+          </h3>
+          <ul class="space-y-1.5 sm:space-y-3 text-sm sm:text-[15px] text-cream-50/90">
+            <li>
+              <button
+                type="button"
+                onclick="selectCategory('hamburguesas'); setTimeout(() => { if (typeof flipProductCard === 'function') flipProductCard('philadelphia'); }, 360);"
+                class="text-left hover:text-ember-500 transition duration-200 cursor-pointer"
+              >
+                Philadelphia
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onclick="selectCategory('hamburguesas'); setTimeout(() => { if (typeof flipProductCard === 'function') flipProductCard('parcera'); }, 360);"
+                class="text-left hover:text-ember-500 transition duration-200 cursor-pointer"
+              >
+                Hamburguesa Parcera
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onclick="selectCategory('hamburguesas'); setTimeout(() => { if (typeof flipProductCard === 'function') flipProductCard('vegetariana'); }, 360);"
+                class="text-left hover:text-ember-500 transition duration-200 cursor-pointer"
+              >
+                Hamburguesa Vegetariana
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sección inferior: Contáctanos -->
+      <div class="mt-6 sm:mt-12 space-y-2 sm:space-y-3">
+        <h3 class="font-bebas text-2xl sm:text-[28px] tracking-wider uppercase text-white">
+          CONTÁCTANOS
+        </h3>
+        <div class="space-y-1.5 sm:space-y-2.5 text-sm sm:text-[15px] text-cream-50/95">
+          <p>
+            <span>Whatsapp:</span>
+            <a
+              href="https://wa.me/573115191478"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-bold text-white hover:text-ember-500 transition duration-200 ml-1"
+            >
+              3115191478
+            </a>
+          </p>
+          <p>
+            <a
+              href="mailto:rusticadc@gmail.com"
+              class="underline underline-offset-4 text-cream-50/95 hover:text-ember-500 transition duration-200"
+            >
+              rusticadc@gmail.com
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Botón circular dentado inferior para subir al inicio -->
+      <div class="flex justify-center pt-4 sm:pt-8">
+        <button
+          type="button"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+          aria-label="Volver arriba"
+          title="Subir"
+          class="w-12 h-12 rounded-full bg-[#1a1817] hover:bg-black text-white border-2 border-dashed border-[#691610] shadow-xl flex items-center justify-center transition duration-200 hover:-translate-y-0.5 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5l-7 7h4.5v7h5v-7H19l-7-7z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
 
   <!-- BOTÓN CIRCULAR FLOTANTE DEL CARRITO (DESKTOP + MÓVIL, ESTILO WIDGET FLOTANTE) -->
   <button
@@ -441,6 +837,72 @@
 
   <script src="app.js"></script>
   <script>
+    // ==================== ANIMACIÓN DE MASCOTA AL BAJAR Y ESCONDERSE AL PASAR ====================
+    (function () {
+      const wrapEl = document.getElementById("rdc-mascot-wrap");
+      const imgEl = document.getElementById("rdc-mascot-img");
+      if (!wrapEl || !imgEl) return;
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) {
+        imgEl.classList.add("is-peeking");
+        return;
+      }
+
+      let rafId = null;
+
+      function syncMascotBoundsToZone() {
+        const backdropZone = document.querySelector(".rdc-mascot-backdrop-zone");
+        if (!backdropZone) return;
+        const zoneHeight = backdropZone.offsetHeight || 0;
+        if (!zoneHeight) return;
+
+        // Evita que la mascota quede demasiado abajo o invada el footer
+        // cuando una categoría (como "Para compartir") tiene menos altura.
+        const maxTop = Math.max(100, zoneHeight - 1540);
+        const defaultTop = window.innerWidth < 640 ? 5650 : 2000;
+        const clampedTop = Math.min(defaultTop, maxTop);
+        wrapEl.style.top = clampedTop + "px";
+
+        const availableHeight = Math.max(420, Math.min(1220, zoneHeight - clampedTop + 140));
+        wrapEl.style.height = availableHeight + "px";
+      }
+
+      function updateMascotPeek() {
+        rafId = null;
+        syncMascotBoundsToZone();
+
+        const rect = wrapEl.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+
+        // Se asoma cuando su parte superior entra a la zona inferior de la pantalla
+        // y se vuelve a esconder cuando ya pasó casi por completo hacia arriba.
+        const enteredFromBottom = rect.top < vh * 0.50;
+        const notPassedTop = rect.bottom > vh * 0.22;
+        const shouldShow = enteredFromBottom && notPassedTop;
+
+        imgEl.classList.toggle("is-peeking", shouldShow);
+      }
+
+      function onScrollOrResize() {
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(updateMascotPeek);
+        }
+      }
+
+      window.addEventListener("scroll", onScrollOrResize, { passive: true });
+      window.addEventListener("resize", onScrollOrResize, { passive: true });
+      window.addEventListener("DOMContentLoaded", updateMascotPeek);
+
+      const gridEl = document.getElementById("products-grid");
+      if (gridEl && typeof MutationObserver !== "undefined") {
+        const gridObserver = new MutationObserver(onScrollOrResize);
+        gridObserver.observe(gridEl, { childList: true, subtree: true });
+      }
+
+      updateMascotPeek();
+    })();
+
     // ==================== CONTROLADOR DE EFECTO 3D CARD FLIP ====================
     (function () {
       function setCardFlipState(cardEl, flipped) {
@@ -471,7 +933,6 @@
           return;
         }
 
-        // Si el usuario hace clic en un botón interactivo dentro de la tarjeta (ej. agregar o abrir modal), no forzar flip
         if (e.target.closest("button, a, input, select, textarea, label")) {
           return;
         }
@@ -533,7 +994,7 @@
           const span = document.createElement("span");
           span.className = "rdc-letter-char";
           span.style.animationDelay = `${idx * 28}ms`;
-          span.textContent = ch === " " ? " " : ch;
+          span.textContent = ch === " " ? " " : ch;
 
           wrap.appendChild(span);
           fragment.appendChild(wrap);
