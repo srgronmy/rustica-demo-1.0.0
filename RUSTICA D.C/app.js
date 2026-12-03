@@ -55,7 +55,6 @@ const STANDARD_BURGER_GROUPS = [
 ];
 
 // Catálogo completo basado en rdchamburgueseria.com.co
-// Nota: Puedes agregar la propiedad `image: "ruta/foto.jpg"` a cualquier producto cuando tengas las fotos.
 const PRODUCTS = [
   // ==================== 13 HAMBURGUESAS ($30.500) ====================
   {
@@ -63,10 +62,9 @@ const PRODUCTS = [
     category: 'hamburguesas',
     name: 'Bacon Fire',
     price: 30500,
-    badge: { text: 'Lo más pedido', color: 'bg-ember-500 text-charcoal-950' },
     desc: 'Pan artesanal, carne de res 100% artesanal, doble queso, tocineta ahumada crocante, cebolla caramelizada y salsa ahumada de la casa.',
-    emoji: '🔥',
     image: 'img/bacon_fire.webp',
+    burgerMasterBadge: 'img/bm-2025.webp',
     hasAddons: true,
     requiredGroups: STANDARD_BURGER_GROUPS
   },
@@ -75,10 +73,9 @@ const PRODUCTS = [
     category: 'hamburguesas',
     name: 'Rústica',
     price: 30500,
-    badge: { text: 'Insignia DC', color: 'bg-charcoal-800 text-ember-600 border border-ember-500/35' },
     desc: 'La clásica de la casa: carne artesanal jugosa, queso fundido, vegetales frescos seleccionados y nuestra salsa especial Rústica DC.',
-    emoji: '🍔',
     image: 'img/rustica.webp',
+    burgerMasterBadge: 'img/bm-2017.webp',
     hasAddons: true,
     requiredGroups: STANDARD_BURGER_GROUPS
   },
@@ -87,10 +84,9 @@ const PRODUCTS = [
     category: 'hamburguesas',
     name: 'Philadelphia',
     price: 30500,
-    badge: { text: 'Favorita', color: 'bg-ember-600 text-charcoal-950' },
     desc: 'Carne artesanal de res bañada en cremoso queso Philadelphia, tocineta crocante y cebolla caramelizada en pan brioche.',
-    emoji: '🧀',
     image: 'img/philadelphia.webp',
+    burgerMasterBadge: 'img/bm-2019.webp',
     hasAddons: true,
     requiredGroups: STANDARD_BURGER_GROUPS
   },
@@ -99,10 +95,9 @@ const PRODUCTS = [
     category: 'hamburguesas',
     name: 'Parcera',
     price: 30500,
-    badge: { text: 'Sabor local', color: 'bg-ember-600 text-charcoal-950' },
     desc: 'Inspiración colombiana con carne artesanal, queso fundido, tocineta, maduritos/hogao artesanal y toque de la casa.',
-    emoji: '🇨🇴',
     image: 'img/parcera.webp',
+    burgerMasterBadge: 'img/bm-2022.webp',
     hasAddons: true,
     requiredGroups: STANDARD_BURGER_GROUPS
   },
@@ -111,10 +106,9 @@ const PRODUCTS = [
     category: 'hamburguesas',
     name: 'Brooklyn',
     price: 30500,
-    badge: null,
     desc: 'Estilo neoyorquino con carne artesanal a la parrilla, queso cheddar fundido, pepinillos, cebolla grille y salsa especial.',
-    emoji: '🗽',
     image: 'img/brooklyn.webp',
+    burgerMasterBadge: 'img/bm-2026.webp',
     hasAddons: true,
     requiredGroups: STANDARD_BURGER_GROUPS
   },
@@ -123,10 +117,9 @@ const PRODUCTS = [
     category: 'hamburguesas',
     name: 'Tenesse',
     price: 30500,
-    badge: null,
     desc: 'Carne artesanal glaseada con salsa BBQ estilo Tennessee, tocineta ahumada, aros de cebolla crocantes y queso cheddar.',
-    emoji: '🤠',
     image: 'img/tenesse.webp',
+    burgerMasterBadge: 'img/bm-2024.webp',
     hasAddons: true,
     requiredGroups: STANDARD_BURGER_GROUPS
   },
@@ -135,9 +128,7 @@ const PRODUCTS = [
     category: 'hamburguesas',
     name: 'Rancho',
     price: 30500,
-    badge: null,
     desc: 'Carne de res artesanal, queso fundido, tocineta, maicitos dulces salteados y salsa cremosa de la casa.',
-    emoji: '🌽',
     image: 'img/rancho.webp',
     hasAddons: true,
     requiredGroups: STANDARD_BURGER_GROUPS
@@ -147,9 +138,7 @@ const PRODUCTS = [
     category: 'hamburguesas',
     name: 'Vegetariana',
     price: 30500,
-    badge: { text: 'Veggie', color: 'bg-emerald-600 text-white' },
     desc: 'Proteína artesanal vegetariana (falafel / vegetales especiados), queso fundido, vegetales frescos y salsa de la casa.',
-    emoji: '🥗',
     image: 'img/vegetariana.webp',
     hasAddons: true,
     requiredGroups: [
@@ -176,9 +165,7 @@ const PRODUCTS = [
     category: 'hamburguesas',
     name: 'Extra Queso',
     price: 30500,
-    badge: { text: 'Full queso', color: 'bg-ember-600 text-charcoal-950' },
     desc: 'Para amantes del queso: carne artesanal cubierta con generosa mezcla de quesos fundidos y salsa cremosa en pan brioche.',
-    emoji: '🧀',
     image: 'img/extra_queso.webp',
     hasAddons: true,
     requiredGroups: STANDARD_BURGER_GROUPS
@@ -188,9 +175,7 @@ const PRODUCTS = [
     category: 'hamburguesas',
     name: 'Doble',
     price: 30500,
-    badge: { text: 'Doble carne', color: 'bg-charcoal-800 text-ember-600 border border-ember-500/35' },
     desc: 'Doble porción de carne artesanal jugosa, doble queso fundido, tocineta y salsa especial Rústica DC.',
-    emoji: '🍔',
     image: 'img/doble.webp',
     hasAddons: true,
     requiredGroups: STANDARD_BURGER_GROUPS
@@ -200,9 +185,7 @@ const PRODUCTS = [
     category: 'hamburguesas',
     name: 'Chicago',
     price: 30500,
-    badge: null,
     desc: 'Carne artesanal a la parrilla, champiñones salteados, queso fundido, cebolla caramelizada y salsa de la casa.',
-    emoji: '🍄',
     image: 'img/chicago.webp',
     hasAddons: true,
     requiredGroups: STANDARD_BURGER_GROUPS
@@ -212,9 +195,7 @@ const PRODUCTS = [
     category: 'hamburguesas',
     name: 'Monumental',
     price: 30500,
-    badge: { text: 'Burger Master', color: 'bg-ember-700 text-cream-50' },
     desc: 'Creación especial de competencia: carne artesanal seleccionada, combinación de quesos, tocineta crocante y reducción especial.',
-    emoji: '🏆',
     image: 'img/monumental.webp',
     hasAddons: true,
     requiredGroups: STANDARD_BURGER_GROUPS
@@ -224,10 +205,9 @@ const PRODUCTS = [
     category: 'hamburguesas',
     name: 'Deluxe',
     price: 30500,
-    badge: null,
     desc: 'Carne artesanal premium, queso fundido, tocineta ahumada, vegetales frescos y aderezo gourmet Rústica DC.',
-    emoji: '👑',
     image: 'img/deluxe.webp',
+    burgerMasterBadge: 'img/bm-2018.webp',
     hasAddons: true,
     requiredGroups: STANDARD_BURGER_GROUPS
   },
@@ -238,9 +218,7 @@ const PRODUCTS = [
     category: 'papas',
     name: 'Papas Francesas',
     price: 6000,
-    badge: null,
     desc: 'Porción individual de papas a la francesa doradas y crocantes al momento.',
-    emoji: '🍟',
     image: '',
     hasAddons: false,
     requiredGroups: []
@@ -250,9 +228,7 @@ const PRODUCTS = [
     category: 'papas',
     name: 'Papas Criollas',
     price: 6000,
-    badge: null,
     desc: 'Porción individual de papas criollas colombianas doradas por fuera y suaves por dentro.',
-    emoji: '🥔',
     image: '',
     hasAddons: false,
     requiredGroups: []
@@ -264,9 +240,7 @@ const PRODUCTS = [
     category: 'compartir',
     name: 'Golden Fries',
     price: 16000,
-    badge: { text: 'Para compartir', color: 'bg-ember-600 text-charcoal-950' },
     desc: 'Papas doradas sazonadas de la carta Rústica DC ideales para abrir el apetito.',
-    emoji: '🍟',
     image: '',
     hasAddons: false,
     requiredGroups: []
@@ -276,9 +250,7 @@ const PRODUCTS = [
     category: 'compartir',
     name: 'Papas Cheddar y Tocineta',
     price: 19000,
-    badge: { text: 'Top entrada', color: 'bg-ember-500 text-charcoal-950' },
     desc: 'Papas crocantes bañadas en salsa de queso cheddar fundido y trozos de tocineta ahumada.',
-    emoji: '🧀',
     image: 'img/papas_cheddar.webp',
     hasAddons: false,
     requiredGroups: []
@@ -288,9 +260,7 @@ const PRODUCTS = [
     category: 'compartir',
     name: 'Picadita',
     price: 26000,
-    badge: { text: 'Ideal grupo', color: 'bg-ember-700 text-cream-50' },
     desc: 'Selección mixta de la casa con carnes, papas y acompañamientos para picar entre varios.',
-    emoji: '🍖',
     image: 'img/picadita.webp',
     hasAddons: false,
     requiredGroups: []
@@ -300,9 +270,7 @@ const PRODUCTS = [
     category: 'compartir',
     name: 'Papas Bravas',
     price: 17000,
-    badge: null,
     desc: 'Papas rústicas crocantes con salsa brava ligeramente picante y aderezo de la casa.',
-    emoji: '🌶️',
     image: 'img/papas_bravas.webp',
     hasAddons: false,
     requiredGroups: []
@@ -312,9 +280,7 @@ const PRODUCTS = [
     category: 'compartir',
     name: 'Papas Ajo Parmesano',
     price: 18000,
-    badge: null,
     desc: 'Papas recién salidas de freidora salteadas con mantequilla de ajo, queso parmesano y perejil.',
-    emoji: '🧄',
     image: 'img/papas_ajo.webp',
     hasAddons: false,
     requiredGroups: []
@@ -624,7 +590,6 @@ function ensureMenuSlideStyles() {
       background: rgba(217, 155, 38, 0.38);
       border-radius: 9999px;
     }
-
 
     /* Efecto Hero: mantiene el diseño original intacto arriba y difumina/oscurece al bajar */
     .rdc-hero-blur-target {
@@ -1213,31 +1178,44 @@ function renderProducts() {
 
   grid.className = 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 items-start';
   grid.innerHTML = filtered.map((product, idx) => {
-    const badgeHTML = product.badge
-      ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide ${product.badge.color} shadow-xs">${product.badge.text}</span>`
-      : '';
 
     const hasPhoto = Boolean(product.image);
 
+    const hasBurgerMaster = Boolean(product.burgerMasterBadge);
+    const burgerMasterLogoHTML = hasBurgerMaster
+      ? `
+        <img
+          data-burger-master-logo="${product.id}"
+          src="${product.burgerMasterBadge}"
+          alt="Logo Burger Master - ${product.name}"
+          title="Participante Burger Master"
+          onerror="this.style.display='none'"
+          class="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.75)] select-none pointer-events-none transition-transform duration-300 group-hover:scale-105"
+        />
+      `
+      : '';
+
     const topMediaHTML = hasPhoto
       ? `
-        <div class="relative w-full h-52 sm:h-56 bg-charcoal-950 overflow-hidden shrink-0">
-          <img
-            src="${product.image}"
-            alt="${product.name}"
-            onerror="this.closest('.relative').style.display='none'"
-            class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-          />
+        <div class="relative w-full h-52 sm:h-56 shrink-0">
+          <div class="w-full h-full bg-charcoal-950 rounded-t-3xl overflow-hidden">
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              onerror="this.closest('.relative').style.display='none'"
+              class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+            />
+          </div>
           <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-charcoal-900 via-charcoal-900/65 to-transparent pointer-events-none"></div>
-          ${badgeHTML ? `<div class="absolute top-2.5 right-2.5 z-10">${badgeHTML}</div>` : ''}
+          ${hasBurgerMaster ? `<div class="absolute -top-3 -right-2.5 sm:-top-3.5 sm:-right-3 z-20">${burgerMasterLogoHTML}</div>` : ''}
         </div>
       `
       : `
-        <div class="p-4 pb-1 flex items-start justify-between gap-2">
-          <div class="w-12 h-12 rounded-2xl bg-charcoal-800 border border-charcoal-700 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 group-hover:border-ember-500/50 transition-all duration-300">
-            ${product.emoji}
+        <div class="relative p-4 pb-1 flex items-start justify-between gap-2">
+          <div class="w-12 h-12 rounded-2xl bg-charcoal-800 border border-charcoal-700 flex items-center justify-center text-ember-500 shrink-0 group-hover:scale-105 group-hover:border-ember-500/50 transition-all duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 12h16M5 8h14a3 3 0 00-3-3H8a3 3 0 00-3 3zm0 8h14a2 2 0 012 2H3a2 2 0 012-2z"/></svg>
           </div>
-          <div class="flex flex-col items-end gap-1">${badgeHTML}</div>
+          ${hasBurgerMaster ? `<div class="-mt-5 -mr-4 sm:-mt-6 sm:-mr-5 z-20">${burgerMasterLogoHTML}</div>` : ''}
         </div>
       `;
 
@@ -1256,7 +1234,7 @@ function renderProducts() {
         class="${dirClass} rdc-flip-scene ${isFlipped ? 'is-flipped' : ''}">
         <div class="rdc-flip-inner">
           <article onclick="flipProductCard('${product.id}')"
-            class="rdc-card-face rdc-card-front relative overflow-hidden group bg-charcoal-900 rounded-3xl border border-charcoal-700 hover:border-ember-500/70 shadow-sm hover:shadow-lg transition-all duration-300 min-h-[410px] cursor-pointer">
+            class="rdc-card-face rdc-card-front relative group bg-charcoal-900 rounded-3xl border border-charcoal-700 hover:border-ember-500/70 shadow-sm hover:shadow-lg transition-all duration-300 min-h-[410px] cursor-pointer">
             <div>
               ${topMediaHTML}
               <div class="${hasPhoto ? 'px-3.5 sm:px-4 pt-2' : 'p-3.5 sm:p-4 pt-2.5'}">
@@ -1634,6 +1612,48 @@ function selectPaymentMethod(method) {
 // =========================================================================
 // 8. MENSAJE ESTRUCTURADO PARA CAJA Y ENVÍO POR WHATSAPP
 // =========================================================================
+function formatOrderItemDetailsForWhatsApp(item) {
+  const lines = [];
+  const rawOptions = Array.isArray(item.chosenOptions) ? item.chosenOptions : [];
+
+  rawOptions.forEach(entry => {
+    const sepIdx = entry.indexOf(':');
+    const groupTitle = sepIdx !== -1 ? entry.slice(0, sepIdx).trim() : '';
+    const optionValue = sepIdx !== -1 ? entry.slice(sepIdx + 1).trim() : entry.trim();
+
+    if (/t[eé]rmino/i.test(groupTitle) || /3\/4/i.test(optionValue)) {
+      if (!optionValue || /3\/4|no aplica/i.test(optionValue)) {
+        return;
+      }
+      lines.push(`   • Término: ${optionValue}`);
+      return;
+    }
+
+    if (/papas|acompa[ñn]ar/i.test(groupTitle)) {
+      if (!optionValue || /solo hamburguesa|no aplica|sin papas/i.test(optionValue)) {
+        return;
+      }
+      const cleanPapas = optionValue.replace(/^con\s+/i, '').trim();
+      lines.push(`   • ${cleanPapas}`);
+      return;
+    }
+
+    if (optionValue) {
+      lines.push(`   • ${entry}`);
+    }
+  });
+
+  if (Array.isArray(item.chosenAddons) && item.chosenAddons.length > 0) {
+    lines.push(`   • Adiciones: ${item.chosenAddons.join(', ')}`);
+  }
+
+  if (item.notes) {
+    lines.push(`   • _Nota ítem: ${item.notes}_`);
+  }
+
+  return lines;
+}
+
 function buildWhatsAppMessage() {
   const branch = BRANCHES.find(b => b.id === selectedBranchId) || BRANCHES[0];
   const name = document.getElementById('customer-name').value.trim();
@@ -1643,7 +1663,7 @@ function buildWhatsAppMessage() {
   const notes = document.getElementById('order-notes').value.trim();
   const subtotal = getCartSubtotal();
 
-  let lines = [];
+  const lines = [];
   lines.push(`🍔 *PEDIDO DOMICILIO — RÚSTICA DC* 🔥`);
   lines.push(`🏪 *Sede:* ${branch.name}`);
   lines.push(`────────────────────`);
@@ -1651,17 +1671,7 @@ function buildWhatsAppMessage() {
 
   cart.forEach((item, index) => {
     lines.push(`${index + 1}. *${item.qty}x ${item.name}* — ${formatCOP(item.unitPrice * item.qty)}`);
-    if (item.chosenOptions.length > 0) {
-      item.chosenOptions.forEach(opt => {
-        lines.push(`   • ${opt}`);
-      });
-    }
-    if (item.chosenAddons.length > 0) {
-      lines.push(`   • Adiciones: ${item.chosenAddons.join(', ')}`);
-    }
-    if (item.notes) {
-      lines.push(`   • _Nota ítem: ${item.notes}_`);
-    }
+    lines.push(...formatOrderItemDetailsForWhatsApp(item));
   });
 
   lines.push(`────────────────────`);
@@ -1702,14 +1712,17 @@ function validateOrderBeforeSend() {
   return true;
 }
 
+function getWhatsAppOrderUrl() {
+  const message = buildWhatsAppMessage();
+  const cleanNumber = storeWhatsApp.replace(/\D/g, '');
+  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+}
+
 function handleSendWhatsApp(event) {
   event.preventDefault();
   if (!validateOrderBeforeSend()) return;
 
-  const message = buildWhatsAppMessage();
-  const cleanNumber = storeWhatsApp.replace(/\D/g, '');
-  const url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
-
+  const url = getWhatsAppOrderUrl();
   window.open(url, '_blank', 'noopener,noreferrer');
   showToast('Abriendo WhatsApp con el pedido listo...');
 }
@@ -1734,28 +1747,33 @@ function closePreviewModal() {
   }
 }
 
-function copyMessageToClipboard() {
-  const text = document.getElementById('preview-message-text').textContent;
-  const textarea = document.createElement('textarea');
-  textarea.value = text;
-  textarea.style.position = 'fixed';
-  textarea.style.opacity = '0';
-  document.body.appendChild(textarea);
-  textarea.select();
+async function copyMessageToClipboard() {
+  const text = document.getElementById('preview-message-text')?.textContent || '';
+  if (!text) return;
+
   try {
-    document.execCommand('copy');
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
     showToast('Mensaje copiado al portapapeles');
   } catch (err) {
-    showToast('No se pudo copiar', 'error');
+    showToast('No se pudo copiar el mensaje', 'error');
   }
-  document.body.removeChild(textarea);
 }
 
 function sendDirectlyFromPreview() {
+  const url = getWhatsAppOrderUrl();
   closePreviewModal();
-  const message = buildWhatsAppMessage();
-  const cleanNumber = storeWhatsApp.replace(/\D/g, '');
-  window.open(`https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 ['product-modal', 'preview-modal'].forEach(modalId => {
@@ -1796,7 +1814,6 @@ window.addEventListener('resize', () => {
     if (scene) syncSceneHeight(scene);
   }
 });
-
 
 // =========================================================================
 // 10. HERO: IMAGEN QUIETA Y DIFUMINACIÓN PROGRESIVA AL HACER SCROLL
